@@ -1,3 +1,5 @@
+import random
+
 user_string = input("Enter a 10-character string: ")
 
 if len(user_string) < 10:

@@ -1,23 +1,16 @@
 // ###Exercise 1
-
-// const displayNumbersDivisible = () => {
-
-//     let totalDivisibleBy23 = 0;
-
-//     for (let i = 0; i <= 500; i++) {
-
-//         if (i % 23 === 0) {
-//             console.log(i);
-//             totalDivisibleBy23 += i;
-//         }
-//     }
-
-//     console.log(totalDivisibleBy23);
-// };
-
-// displayNumbersDivisible();
-
-
+function displayNumbersDivisible(divisor = 23) {
+    let sum = 0;
+    for (let i = 0; i <= 500; i++) {
+        if (i % divisor === 0) {
+            console.log(i);
+            sum += i;
+        }
+    }
+    console.log(sum);
+}
+displayNumbersDivisible();
+displayNumbersDivisible(7);
 
 // ###Exercise 2
 
@@ -52,7 +45,8 @@ const myBill = () => {
   return total;
 };
 
-console.log(myBill());
+const bill = myBill();
+console.log(bill);
 
 // const changeEnough = (itemPrice, amountOfChange) => {
 //     const totalChange =

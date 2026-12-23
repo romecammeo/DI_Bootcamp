@@ -48,101 +48,94 @@ const myBill = () => {
 const bill = myBill();
 console.log(bill);
 
-// const changeEnough = (itemPrice, amountOfChange) => {
-//     const totalChange =
-//         amountOfChange[0] * 0.25 +
-//         amountOfChange[1] * 0.10 +
-//         amountOfChange[2] * 0.05 +
-//         amountOfChange[3] * 0.01;
+// ###Exercise 3
+function changeEnough(itemPrice, amountOfChange) {
+    const totalCents = amountOfChange[0] * 25 +
+        amountOfChange[1] * 10 +
+        amountOfChange[2] * 5 +
+        amountOfChange[3];
+    return totalCents >= Math.round(itemPrice * 100);
+}
+console.log(changeEnough(4.25, [25, 20, 5, 0]));
 
-//     if (totalChange >= itemPrice) {
-//         return true;
-//     } else {
-//         return false;
-//     }
+// ###Exercise 4
+function readCount(message) {
+    while (true) {
+        const input = prompt(message);
+        if (input === null) throw new Error("Vacation calculation cancelled");
+        const count = Number(input);
+        if (input.trim() !== "" && Number.isInteger(count) && count >= 0) return count;
+        alert("Enter a non-negative whole number.");
+    }
+}
+function hotelCost() {
+    return 140 * readCount("How many nights are you planning to stay?");
+}
+function planeRideCost() {
+    while (true) {
+        const input = prompt("What is your destination?");
+        if (input === null) throw new Error("Vacation calculation cancelled");
+        const destination = input.trim().toLowerCase();
+        if (!destination) { alert("Enter a destination please"); continue; }
+        if (destination === "paris") return 220;
+        if (destination === "london") return 183;
+        return 300;
+    }
+}
+function rentalCarCost() {
+    const days = readCount("How many days do you want the car for?");
+    const total = 40 * days;
+    return days > 10 ? total * 0.95 : total;
+}
+function totalVacationCost() {
+    const hotel = hotelCost();
+    const plane = planeRideCost();
+    const car = rentalCarCost();
+    return hotel + plane + car;
+}
+// Run manually in a browser:
+// const vacationPrice = totalVacationCost();
+// console.log(vacationPrice);
 
+// ###Exercise 5
+function updateUsers() {
+    const container = document.querySelector("#container");
+    const lists = document.querySelectorAll(".list");
+    console.log(container);
+    lists[0].children[1].textContent = "Richard";
+    lists[1].children[1].remove();
+    for (const list of lists) {
+        list.children[0].textContent = "Rome";
+        list.classList.add("student_list");
+    }
+    lists[0].classList.add("university", "attendance");
+    container.style.backgroundColor = "lightblue";
+    container.style.padding = "10px";
+    lists[1].children[1].style.display = "none";
+    lists[0].children[1].style.border = "1px solid black";
+    document.body.style.fontSize = "20px";
+}
 
+// ###Exercise 6
+function updateNavbar() {
+    const navbar = document.querySelector("#navBar");
+    navbar.setAttribute("id", "socialNetworkNavigation");
+    const list = navbar.querySelector("ul");
+    const newTag = document.createElement("li");
+    const logoutText = document.createTextNode("Logout");
+    newTag.appendChild(logoutText);
+    list.appendChild(newTag);
+    console.log(list.firstElementChild.textContent);
+    console.log(list.lastElementChild.textContent);
+}
 
-// };
+if (typeof document !== "undefined") {
+    const runDomExercises = () => {
+        if (document.querySelector("#container") && document.querySelectorAll(".list").length >= 2) updateUsers();
+        if (document.querySelector("#navBar")) updateNavbar();
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", runDomExercises);
+    else runDomExercises();
+}
 
-// console.log(changeEnough(4.25, [25, 20, 5, 0]));
-
-// const hotelNightCost = 140; 
-// const hotelCost = () => { 
-//   let userInput = prompt("How many nights are you planning to stay?"); 
-//   while (userInput === null || userInput.trim() === "" || isNaN(userInput)) { 
-//     alert("Enter a number please"); 
-//     userInput = prompt("How many nights are you planning to stay?"); 
-//   } 
-//   return hotelNightCost * Number(userInput); 
-// }; 
-
-// const planeRideCost = () => { 
-//   let userInput = prompt("What is your destination?"); 
-//   while (userInput === null || userInput.trim() === "") { 
-//     alert("Enter a destination please"); 
-//     userInput = prompt("What is your destination?"); 
-//   } 
-//   if (userInput === "Paris") { 
-//     return 220; 
-//   } else if (userInput === "London") { 
-//     return 183; 
-//   } else { 
-//     return 300; 
-//   } 
-// }; 
-
-// const dailyCarCost = 40; 
-// const rentalCarCost = () => { 
-//   let userInput = prompt("How many days do you want the car for?"); 
-//   while (userInput === null || userInput.trim() === "" || isNaN(userInput)) { 
-//     alert("Enter a number please"); 
-//     userInput = prompt("How many days do you want the car for?"); 
-//   } 
-//   const days = Number(userInput); 
-//   const total = dailyCarCost * days; 
-//   if (days > 10) { 
-//     return total * 0.95; 
-//   } 
-//   return total; 
-// }; 
-
-// const totalVacationCost = () => { 
-//   const hotel = hotelCost(); 
-//   const plane = planeRideCost(); 
-//   const car = rentalCarCost(); 
-//   return hotel + plane + car; 
-// }; 
-
-// console.log("Total vacation cost: $" + totalVacationCost());
-
-
-
-// const myDiv = document.querySelector("#container");
-// console.log(myDiv);
-
-// const lists = document.querySelectorAll(".list");
-
-// const pete = lists[0].children[1];
-// pete.textContent = "Richard";
-
-// lists[1].children[1].remove();
-
-
-
-// ### exercise 6 
-// const navbar = document.querySelector("#navBar");
-
-// navbar.setAttribute("id", "socialNetworkNavigation");
-
-// const list = navbar.querySelector("ul");
-
-// const newTag = document.createElement("li");
-// const logoutText = document.createTextNode("Logout");
-
-// newTag.appendChild(logoutText);
-// list.appendChild(newTag);
-// const firstItem = list.firstElementChild; 
-// const lastitem = list.lastElementChild; 
-// console.log(firstItem.textContent);
-// console.log(lastitem.textContent);
+// ###Exercise 7 — My Book List: reserved for next learning session.

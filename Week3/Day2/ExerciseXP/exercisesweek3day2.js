@@ -129,13 +129,36 @@ function updateNavbar() {
     console.log(list.lastElementChild.textContent);
 }
 
+// ###Exercise 7 — My Book List
+const allBooks = [
+    { title: "Pride and Prejudice", author: "Jane Austen", image: "https://covers.openlibrary.org/b/isbn/9780141439518-M.jpg", alreadyRead: true },
+    { title: "The Hobbit", author: "J. R. R. Tolkien", image: "https://covers.openlibrary.org/b/isbn/9780547928227-M.jpg", alreadyRead: false }
+];
+
+function renderBooks() {
+    const section = document.querySelector(".listBooks");
+    for (const book of allBooks) {
+        const div = document.createElement("div");
+        const details = document.createElement("p");
+        details.textContent = book.title + " written by " + book.author;
+        if (book.alreadyRead) details.style.color = "red";
+        const image = document.createElement("img");
+        image.src = book.image;
+        image.alt = book.title + " cover";
+        image.style.width = "100px";
+        div.appendChild(details);
+        div.appendChild(image);
+        section.appendChild(div);
+    }
+}
+
 if (typeof document !== "undefined") {
     const runDomExercises = () => {
         if (document.querySelector("#container") && document.querySelectorAll(".list").length >= 2) updateUsers();
         if (document.querySelector("#navBar")) updateNavbar();
+        if (document.querySelector(".listBooks")) renderBooks();
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", runDomExercises);
     else runDomExercises();
 }
 
-// ###Exercise 7 — My Book List: reserved for next learning session.

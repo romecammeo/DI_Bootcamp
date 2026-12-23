@@ -1,4 +1,4 @@
-### rough draft 
+// ### rough draft 
 
 // const planets = ["Mercury", "Venus", "Earth", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune"];
 // const listContainer = document.getElementById('listPlanets');

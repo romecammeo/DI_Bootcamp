@@ -1,4 +1,4 @@
-### Challange 1
+// ### Challange 1
 
 // test sentences
 let sentence = "The movie is NOT that bad, I like it";
@@ -25,7 +25,7 @@ if (wordNot > -1 && wordNot < wordBad) {
 }
 
 
-###Challange 2
+// ###Challange 2
 
 for (let i = "*"; i.length <= 6; i += "*") {
     console.log(i);

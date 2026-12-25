@@ -3,15 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <link rel="stylesheet" href="week3day4miniprojectstyle.css">
-
-    <title>Document</title>
+    <link rel="stylesheet" href="week3day4miniprojectstyle.css">
+    <title>Coloring Squares</title>
+    <script src="week3day4miniprojectstyle.js" defer></script>
 </head>
 <body>
-<div id="grid"></div>
-    <script
-      src="week3day4miniprojectstyle.js">
-    </script>
+    <main>
+        <h1>Coloring Squares</h1>
+        <p>Select a color and click or drag across the grid.</p>
+        <div class="workspace">
+            <aside>
+                <div id="palette" aria-label="Color palette"></div>
+                <button id="clear" type="button">Clear grid</button>
+            </aside>
+            <div id="grid" aria-label="Drawing grid"></div>
+        </div>
+    </main>
 </body>
-
-<html>
+</html>

@@ -1,5 +1,4 @@
-
- const robots = [
+const robots = [
           {
             id: 1,
             name: 'Leanne Graham',
@@ -72,46 +71,35 @@
           }
           ];
 
-
+const container = document.querySelector("#robot-grid");
 
 for (const robot of robots) {
     const div = document.createElement("div");
-    
-    const image = document.createElement("img");
-      div.innerText = `${robot.name} - ${robot.email}`;
-    const container = document.querySelector("#robot-grid")
-    container.appendChild(div);
-    image.src = robot.image
-    image.alt = robot.name
-    div.append(image)
     div.classList.add("robot-card");
-    ///this is finally!
-    // div.name = robot.name.toLowerCase();
-    div.dataset = robot.name.toLowerCase();
-    
-    
-    
-}
+    div.dataset.name = robot.name.toLowerCase();
 
+    const image = document.createElement("img");
+    image.src = robot.image;
+    image.alt = robot.name;
+
+    const name = document.createElement("h2");
+    name.textContent = robot.name;
+
+    const email = document.createElement("p");
+    email.textContent = robot.email;
+
+    div.append(image, name, email);
+    container.appendChild(div);
+}
 
 const searchBox = document.querySelector("#search-box");
 const cards = document.querySelectorAll(".robot-card");
 
-searchBox.addEventListener("change", (e) => {
-    const searchText = e.target.value.toLowerCase();
-    robots.filter(robot => robot.name.includes("searchText"))
-});
+searchBox.addEventListener("input", (e) => {
+    const searchText = e.target.value.trim().toLowerCase();
 
- const robotsarray = Object.fromEntries(robots);
-   for (const robot of robots)
-    robotsarray.forEach(i => {
-        const matches = robot.name.includes(searchText);
-
-        if (matches) {
-            i.classList.remove("hidden");
-        } else {
-            i.classList.add("hidden");
-        }
+    cards.forEach(card => {
+        const matches = card.dataset.name.includes(searchText);
+        card.classList.toggle("hidden", !matches);
     });
-
-  
+});
